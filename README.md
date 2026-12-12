@@ -3,7 +3,12 @@
 Upload an invoice (PDF / PNG / JPG / WebP) or paste its text. The app extracts structured fields into a
 **Pydantic-validated JSON schema**, runs **rule-based checks** (line items vs. totals, dates, missing fields),
 flags mismatches for **human review**, lets you **edit** the fields, and **exports CSV**.
+# Invoice & Receipt Data Extractor
 
+**Live demo:** https://invoice-extractor-w2d9.onrender.com/
+**Source code:** https://github.com/yuvika-AG/invoice-extractor
+
+> The demo runs on a free tier, so the first load after a quiet period can take 30–60 seconds while it wakes up.
 ## Quick start
 ```bash
 python -m venv .venv && source .venv/bin/activate      # Windows: .venv\Scripts\activate
