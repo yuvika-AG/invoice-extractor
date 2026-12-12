@@ -1,0 +1,17 @@
+Verma Hardware
+Shop 7, Chickpet, Bengaluru
+
+INVOICE
+Invoice No: VH-3321
+Date: 03/09/2026
+Bill To: Globex Corporation
+
+Description                 Qty    Unit Price        Amount
+-----------------------------------------------------------
+Industrial drill machine      1 Rs. 24,500.00 Rs. 24,500.00
+-----------------------------------------------------------
+                                     Subtotal Rs. 24,500.00
+                                    GST (18%)  Rs. 4,410.00
+                                        TOTAL Rs. 28,910.00
+
+Payment due within 30 days. Thank you for your business.

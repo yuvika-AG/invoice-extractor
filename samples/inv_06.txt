@@ -1,0 +1,12 @@
+CloudNest Inc
+Subscription Invoice - SaaS Billing
+Invoice Number: CN-2026-0412
+Issued: 2026-07-01
+
+| Item | Qty | Rate | Amount |
+|---|---|---|---|
+| Pro plan seats | 5 | $20.00 | $100.00 |
+| Extra storage 100GB | 2 | $15.00 | $30.00 |
+| Priority support | 1 | $99.00 | $99.00 |
+| | | Subtotal | $229.00 |
+| | | Total Due | $229.00 |

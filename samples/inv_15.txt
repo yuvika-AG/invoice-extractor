@@ -1,0 +1,14 @@
+INVOICE
+Anand Legal Associates
+12 Brigade Road, Bengaluru
+
+Invoice Date: 20/11/2026
+Invoice No.: AL-0561
+Due Date: 30 days from invoice date
+
+Service                        Hours           Rate          Total
+Contract drafting                  5   Rs. 4,000.00  Rs. 20,000.00
+Client meeting                     3   Rs. 2,500.00   Rs. 7,500.00
+                                           Subtotal  Rs. 27,500.00
+                                          GST @ 18%   Rs. 5,400.00
+                                         Amount Due  Rs. 32,450.00

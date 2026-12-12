@@ -1,0 +1,26 @@
+{
+  "file": "inv_01",
+  "layout": "classic",
+  "vendor": "Northwind Traders",
+  "invoice_number": "INV-2041",
+  "date": "2026-03-14",
+  "currency": "USD",
+  "subtotal": 1216.0,
+  "tax": 97.28,
+  "total": 1313.28,
+  "line_items": [
+    {
+      "description": "Office chairs",
+      "quantity": 4,
+      "unit_price": 129.5,
+      "amount": 518.0
+    },
+    {
+      "description": "Standing desk",
+      "quantity": 2,
+      "unit_price": 349.0,
+      "amount": 698.0
+    }
+  ],
+  "expect_flag": false
+}

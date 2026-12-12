@@ -1,0 +1,32 @@
+{
+  "file": "inv_13",
+  "layout": "table",
+  "vendor": "Nimbus Hosting",
+  "invoice_number": "NH-3098",
+  "date": "2026-10-18",
+  "currency": "USD",
+  "subtotal": 159.0,
+  "tax": null,
+  "total": 159.0,
+  "line_items": [
+    {
+      "description": "VPS instance",
+      "quantity": 3,
+      "unit_price": 40.0,
+      "amount": 120.0
+    },
+    {
+      "description": "Backup add-on",
+      "quantity": 3,
+      "unit_price": 8.0,
+      "amount": 30.0
+    },
+    {
+      "description": "Domain renewal",
+      "quantity": 1,
+      "unit_price": 15.0,
+      "amount": 15.0
+    }
+  ],
+  "expect_flag": true
+}

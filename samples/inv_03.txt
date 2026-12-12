@@ -1,0 +1,18 @@
+Brightline Print Studio
+9 Elm Street, Austin
+
+INVOICE
+Invoice No: BL-7730
+Date: May 21, 2026
+Bill To: Globex Corporation
+
+Description                 Qty    Unit Price        Amount
+-----------------------------------------------------------
+Brochure printing           500         $0.85       $425.00
+Poster design                 1       $240.00       $240.00
+-----------------------------------------------------------
+                                     Subtotal       $665.00
+                                     Discount       -$50.00
+                                        TOTAL       $615.00
+
+Payment due within 30 days. Thank you for your business.

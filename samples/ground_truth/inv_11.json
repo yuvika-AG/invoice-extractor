@@ -1,0 +1,50 @@
+{
+  "file": "inv_11",
+  "layout": "table",
+  "vendor": "Orbit Logistics Pvt Ltd",
+  "invoice_number": "OL-9087",
+  "date": "2026-09-25",
+  "currency": "INR",
+  "subtotal": 30150.0,
+  "tax": 3618.0,
+  "total": 33768.0,
+  "line_items": [
+    {
+      "description": "Pallet transport",
+      "quantity": 6,
+      "unit_price": 3200.0,
+      "amount": 19200.0
+    },
+    {
+      "description": "Warehouse handling",
+      "quantity": 6,
+      "unit_price": 850.0,
+      "amount": 5100.0
+    },
+    {
+      "description": "Insurance cover",
+      "quantity": 1,
+      "unit_price": 1500.0,
+      "amount": 1500.0
+    },
+    {
+      "description": "Fuel surcharge",
+      "quantity": 1,
+      "unit_price": 2100.0,
+      "amount": 2100.0
+    },
+    {
+      "description": "Loading crew",
+      "quantity": 2,
+      "unit_price": 900.0,
+      "amount": 1800.0
+    },
+    {
+      "description": "Documentation",
+      "quantity": 1,
+      "unit_price": 450.0,
+      "amount": 450.0
+    }
+  ],
+  "expect_flag": false
+}

@@ -1,0 +1,13 @@
+INVOICE
+Pixel Forge Studio
+3 Market Lane, Portland
+
+Invoice Date: Aug 19, 2026
+Invoice No.: PF-0092
+Due Date: 30 days from invoice date
+
+Service                        Hours           Rate          Total
+UI design                         20         $75.00      $1,500.00
+Prototype testing                  5         $60.00        $300.00
+                                           Subtotal      $1,800.00
+                                         Amount Due      $1,800.00

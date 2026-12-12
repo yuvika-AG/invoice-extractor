@@ -1,0 +1,38 @@
+{
+  "file": "inv_07",
+  "layout": "table",
+  "vendor": "Lumen Analytics GmbH",
+  "invoice_number": "LA-55901",
+  "date": "2026-07-15",
+  "currency": "EUR",
+  "subtotal": 989.0,
+  "tax": 197.8,
+  "total": 1186.8,
+  "line_items": [
+    {
+      "description": "Dashboard licence",
+      "quantity": 3,
+      "unit_price": 89.0,
+      "amount": 267.0
+    },
+    {
+      "description": "API calls pack",
+      "quantity": 4,
+      "unit_price": 45.5,
+      "amount": 182.0
+    },
+    {
+      "description": "Onboarding session",
+      "quantity": 1,
+      "unit_price": 300.0,
+      "amount": 300.0
+    },
+    {
+      "description": "Training seat",
+      "quantity": 2,
+      "unit_price": 120.0,
+      "amount": 240.0
+    }
+  ],
+  "expect_flag": false
+}

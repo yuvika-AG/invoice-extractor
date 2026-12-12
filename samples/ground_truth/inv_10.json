@@ -1,0 +1,20 @@
+{
+  "file": "inv_10",
+  "layout": "classic",
+  "vendor": "Verma Hardware",
+  "invoice_number": "VH-3321",
+  "date": "2026-09-03",
+  "currency": "INR",
+  "subtotal": 24500.0,
+  "tax": 4410.0,
+  "total": 28910.0,
+  "line_items": [
+    {
+      "description": "Industrial drill machine",
+      "quantity": 1,
+      "unit_price": 24500.0,
+      "amount": 24500.0
+    }
+  ],
+  "expect_flag": false
+}

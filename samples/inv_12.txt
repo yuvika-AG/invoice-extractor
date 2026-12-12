@@ -1,0 +1,18 @@
+Summit Office Supply
+88 Pine Avenue, Denver
+
+INVOICE
+Invoice No: SO-4410
+Date: 2026-10-07
+Bill To: Globex Corporation
+
+Description                 Qty    Unit Price        Amount
+-----------------------------------------------------------
+Whiteboards                   3        $89.00       $267.00
+Markers (pack)               10        $12.50       $125.00
+-----------------------------------------------------------
+                                     Subtotal       $392.00
+                                     Tax (7%)        $27.44
+                                        TOTAL       $439.44
+
+Payment due within 30 days. Thank you for your business.

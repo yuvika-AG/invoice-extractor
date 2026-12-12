@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Invoice Data Extractor</title>
+<style>
+  :root {
+    --bg:#eef1ef; --panel:#ffffff; --ink:#1b2421; --muted:#5d6b66; --line:#d3dbd7;
+    --accent:#0f5c63; --accent-ink:#ffffff; --err:#b3261e; --err-bg:#fdeceb;
+    --warn:#8a5300; --warn-bg:#fff4dd; --ok:#1b7a4b; --ok-bg:#e5f4ec; --info-bg:#e8f0f6;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg:#121816; --panel:#1b2421; --ink:#e7eeeb; --muted:#9db0a9; --line:#33423d;
+      --accent:#5cc2c9; --accent-ink:#0b1513; --err:#ff8f86; --err-bg:#3a1c1a;
+      --warn:#f1b957; --warn-bg:#352a12; --ok:#6fd49c; --ok-bg:#143124; --info-bg:#1b2c38; }
+  }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; }
+  header { padding:18px 24px 6px; }
+  h1 { font-size:1.35rem; margin:0; letter-spacing:-.01em; }
+  header p { margin:2px 0 0; color:var(--muted); }
+  main { display:grid; grid-template-columns:1fr; gap:16px; padding:16px 24px 40px; max-width:1280px; margin:0 auto; }
+  @media (min-width:960px) { main { grid-template-columns:minmax(0,5fr) minmax(0,6fr); align-items:start; } }
+  section { background:var(--panel); border:1px solid var(--line); border-radius:8px; padding:16px; }
+  h2 { font-size:1rem; margin:0 0 12px; }
+  .tabs { display:flex; gap:4px; margin-bottom:12px; }
+  .tabs button { flex:1; background:transparent; color:var(--muted); border:1px solid var(--line); padding:7px; border-radius:6px; cursor:pointer; font:inherit; }
+  .tabs button[aria-selected="true"] { background:var(--accent); color:var(--accent-ink); border-color:var(--accent); }
+  .drop { display:block; border:2px dashed var(--line); border-radius:8px; padding:28px 12px; text-align:center; color:var(--muted); cursor:pointer; }
+  .drop.over, .drop:focus-within { border-color:var(--accent); color:var(--ink); }
+  .drop input { position:absolute; opacity:0; width:1px; height:1px; }
+  textarea { width:100%; min-height:190px; padding:10px; font:13px/1.45 ui-monospace,Consolas,monospace; background:var(--bg); color:var(--ink); border:1px solid var(--line); border-radius:6px; resize:vertical; }
+  button.primary { background:var(--accent); color:var(--accent-ink); border:0; padding:9px 16px; border-radius:6px; font:inherit; font-weight:600; cursor:pointer; }
+  button.secondary { background:transparent; color:var(--ink); border:1px solid var(--line); padding:8px 14px; border-radius:6px; font:inherit; cursor:pointer; }
+  button:disabled { opacity:.55; cursor:not-allowed; }
+  button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible { outline:2px solid var(--accent); outline-offset:2px; }
+  .row { display:flex; gap:8px; align-items:center; flex-wrap:wrap; margin-top:12px; }
+  #preview { margin-top:14px; border:1px solid var(--line); border-radius:6px; min-height:120px; max-height:560px; overflow:auto; background:var(--bg); }
+  #preview img { max-width:100%; display:block; }
+  #preview iframe { width:100%; height:520px; border:0; }
+  #preview pre { margin:0; padding:10px; white-space:pre-wrap; font-size:12.5px; }
+  .empty { padding:28px 16px; color:var(--muted); text-align:center; }
+  #banner { border-radius:6px; padding:10px 12px; margin-bottom:12px; font-weight:600; }
+  #banner.review { background:var(--err-bg); color:var(--err); }
+  #banner.ok { background:var(--ok-bg); color:var(--ok); }
+  #banner.error { background:var(--err-bg); color:var(--err); }
+  ul.flags { list-style:none; margin:0 0 14px; padding:0; display:grid; gap:6px; }
+  ul.flags li { padding:7px 10px; border-radius:6px; font-size:.92rem; border-left:4px solid; }
+  li.sev-error { background:var(--err-bg); border-color:var(--err); }
+  li.sev-warning { background:var(--warn-bg); border-color:var(--warn); }
+  li.sev-info { background:var(--info-bg); border-color:var(--accent); }
+  .grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px 12px; }
+  label { display:grid; gap:3px; font-size:.85rem; color:var(--muted); }
+  input, select { width:100%; padding:7px 8px; font:inherit; color:var(--ink); background:var(--bg); border:1px solid var(--line); border-radius:6px; font-variant-numeric:tabular-nums; }
+  .flagged { border-color:var(--err) !important; background:var(--err-bg) !important; }
+  .wide { grid-column:1 / -1; }
+  table { width:100%; border-collapse:collapse; margin-top:14px; }
+  th { text-align:left; font-size:.8rem; color:var(--muted); font-weight:600; padding:0 4px 4px; }
+  td { padding:3px 4px; }
+  td.act { width:34px; }
+  .table-wrap { overflow-x:auto; }
+  .meta { color:var(--muted); font-size:.85rem; margin-top:10px; }
+  [hidden] { display:none !important; }
+  @media (prefers-reduced-motion: no-preference) { button { transition:opacity .15s; } }
+</style>
+</head>
+<body>
+<header>
+  <h1>Invoice &amp; receipt data extractor</h1>
+  <p>Upload an invoice or paste its text, check the flagged fields, fix them, then export CSV.</p>
+</header>
+<main>
+  <section aria-labelledby="in-h">
+    <h2 id="in-h">Original</h2>
+    <div class="tabs" role="tablist">
+      <button role="tab" id="tab-file" aria-selected="true">Upload file</button>
+      <button role="tab" id="tab-text" aria-selected="false">Paste text</button>
+    </div>
+    <div id="pane-file">
+      <label class="drop" id="drop">
+        <input type="file" id="file" accept=".pdf,.png,.jpg,.jpeg,.webp,application/pdf,image/png,image/jpeg,image/webp">
+        <span id="drop-label">Drop an invoice here, or click to choose a PDF, PNG, JPG or WebP (max 5 MB)</span>
+      </label>
+    </div>
+    <div id="pane-text" hidden>
+      <textarea id="text" aria-label="Invoice text" placeholder="Paste the invoice or receipt text here"></textarea>
+    </div>
+    <div class="row">
+      <button class="primary" id="extract">Extract data</button>
+      <span id="status" class="meta" role="status"></span>
+    </div>
+    <div id="preview"><div class="empty">The original document appears here after you choose it.</div></div>
+  </section>
+
+  <section aria-labelledby="out-h">
+    <h2 id="out-h">Extracted fields</h2>
+    <div id="results-empty" class="empty">Extracted fields will appear here, with any mismatches flagged for review.</div>
+    <div id="results" hidden>
+      <div id="banner" role="alert"></div>
+      <ul class="flags" id="flags"></ul>
+      <div class="grid">
+        <label class="wide">Vendor<input data-field="vendor"></label>
+        <label>Invoice number<input data-field="invoice_number"></label>
+        <label>Date (YYYY-MM-DD)<input data-field="date"></label>
+        <label>Currency<input data-field="currency" maxlength="8"></label>
+        <label>Confidence<select data-field="confidence"><option>high</option><option>medium</option><option>low</option></select></label>
+        <label>Subtotal<input data-field="subtotal" inputmode="decimal"></label>
+        <label>Discount<input data-field="discount" inputmode="decimal"></label>
+        <label>Tax<input data-field="tax" inputmode="decimal"></label>
+        <label>Total<input data-field="total" inputmode="decimal"></label>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Description</th><th>Qty</th><th>Unit price</th><th>Amount</th><th></th></tr></thead>
+          <tbody id="items"></tbody>
+        </table>
+      </div>
+      <div class="row">
+        <button class="secondary" id="add-row">Add line item</button>
+        <button class="secondary" id="revalidate">Re-check</button>
+        <button class="primary" id="export">Export CSV</button>
+      </div>
+      <p class="meta" id="meta"></p>
+    </div>
+  </section>
+</main>
+
+<script>
+"use strict";
+const $ = (id) => document.getElementById(id);
+const SCALAR = ["vendor","invoice_number","date","currency","confidence","subtotal","discount","tax","total"];
+const NUMERIC = new Set(["subtotal","discount","tax","total"]);
+let chosenFile = null, previewUrl = null;
+
+// ---------- tabs & input ----------
+function setTab(which) {
+  const file = which === "file";
+  $("tab-file").setAttribute("aria-selected", file); $("tab-text").setAttribute("aria-selected", !file);
+  $("pane-file").hidden = !file; $("pane-text").hidden = file;
+}
+$("tab-file").onclick = () => setTab("file");
+$("tab-text").onclick = () => setTab("text");
+
+function showPreview(file) {
+  const box = $("preview");
+  box.replaceChildren();
+  if (previewUrl) { URL.revokeObjectURL(previewUrl); previewUrl = null; }
+  if (!file) { const d = document.createElement("div"); d.className = "empty"; d.textContent = "The original document appears here after you choose it."; box.append(d); return; }
+  previewUrl = URL.createObjectURL(file);
+  if (file.type === "application/pdf") { const f = document.createElement("iframe"); f.src = previewUrl; f.title = "PDF preview"; box.append(f); }
+  else if (file.type.startsWith("image/")) { const i = document.createElement("img"); i.src = previewUrl; i.alt = "Uploaded invoice"; box.append(i); }
+}
+function chooseFile(file) {
+  chosenFile = file || null;
+  $("drop-label").textContent = file ? file.name : "Drop an invoice here, or click to choose a PDF, PNG, JPG or WebP (max 5 MB)";
+  showPreview(file);
+}
+$("file").onchange = (e) => chooseFile(e.target.files[0]);
+const drop = $("drop");
+["dragenter","dragover"].forEach(ev => drop.addEventListener(ev, e => { e.preventDefault(); drop.classList.add("over"); }));
+["dragleave","drop"].forEach(ev => drop.addEventListener(ev, e => { e.preventDefault(); drop.classList.remove("over"); }));
+drop.addEventListener("drop", e => { if (e.dataTransfer.files[0]) chooseFile(e.dataTransfer.files[0]); });
+$("text").addEventListener("input", () => {
+  const box = $("preview"); box.replaceChildren();
+  const pre = document.createElement("pre"); pre.textContent = $("text").value; box.append(pre);
+});
+
+// ---------- rendering ----------
+function itemRow(item, i) {
+  const tr = document.createElement("tr"); tr.dataset.row = i;
+  for (const key of ["description","quantity","unit_price","amount"]) {
+    const td = document.createElement("td"), inp = document.createElement("input");
+    inp.dataset.field = `line_items.${i}.${key}`; inp.dataset.key = key;
+    inp.value = item[key] ?? ""; inp.setAttribute("aria-label", `${key.replace("_"," ")} for line ${i + 1}`);
+    if (key !== "description") inp.inputMode = "decimal";
+    td.append(inp); tr.append(td);
+  }
+  const td = document.createElement("td"); td.className = "act";
+  const del = document.createElement("button"); del.className = "secondary"; del.textContent = "×"; del.title = "Remove line"; del.setAttribute("aria-label", `Remove line ${i + 1}`);
+  del.onclick = () => { const d = collect(); d.line_items.splice(i, 1); render(d, null); };
+  td.append(del); tr.append(td);
+  return tr;
+}
+
+function render(data, review) {
+  $("results-empty").hidden = true; $("results").hidden = false;
+  for (const k of SCALAR) document.querySelector(`[data-field="${k}"]`).value = data[k] ?? "";
+  $("items").replaceChildren(...data.line_items.map(itemRow));
+  if (review) showFlags(review);
+}
+
+function showFlags(review) {
+  const banner = $("banner"), list = $("flags");
+  const serious = review.flags.filter(f => f.severity !== "info");
+  banner.className = review.needs_review ? "review" : "ok";
+  banner.textContent = review.needs_review
+    ? `Needs review: ${serious.length} issue${serious.length === 1 ? "" : "s"} found. Check the highlighted fields before exporting.`
+    : "All checks passed. Totals add up and required fields are present.";
+  list.replaceChildren(...review.flags.map(f => {
+    const li = document.createElement("li"); li.className = "sev-" + f.severity; li.textContent = f.message; return li;
+  }));
+  document.querySelectorAll(".flagged").forEach(el => el.classList.remove("flagged"));
+  for (const f of review.flags) {
+    if (f.severity === "info" || !f.field) continue;
+    const el = document.querySelector(`[data-field="${CSS.escape(f.field)}"]`);
+    if (el) el.classList.add("flagged");
+    else { const m = /^line_items\.(\d+)/.exec(f.field); if (m) document.querySelectorAll(`tr[data-row="${m[1]}"] input`).forEach(i => i.classList.add("flagged")); }
+  }
+}
+
+// ---------- read form back into the schema ----------
+function num(v) { v = String(v).trim(); if (v === "") return null; const n = parseFloat(v.replace(/,/g, "")); return Number.isNaN(n) ? null : n; }
+function collect() {
+  const d = { line_items: [] };
+  for (const k of SCALAR) { const v = document.querySelector(`[data-field="${k}"]`).value; d[k] = NUMERIC.has(k) ? num(v) : (v.trim() || null); }
+  document.querySelectorAll("#items tr").forEach(tr => {
+    const row = {};
+    tr.querySelectorAll("input").forEach(inp => { row[inp.dataset.key] = inp.dataset.key === "description" ? inp.value : num(inp.value); });
+    d.line_items.push(row);
+  });
+  return d;
+}
+
+// ---------- API calls ----------
+function setStatus(msg, busy) { $("status").textContent = msg || ""; $("extract").disabled = !!busy; }
+async function readError(res) { try { const j = await res.json(); return typeof j.detail === "string" ? j.detail : "Request failed."; } catch { return "Request failed."; } }
+
+$("extract").onclick = async () => {
+  const useText = !$("pane-text").hidden;
+  const form = new FormData();
+  if (useText) { if (!$("text").value.trim()) return setStatus("Paste some invoice text first."); form.append("text", $("text").value); }
+  else { if (!chosenFile) return setStatus("Choose a file first."); form.append("file", chosenFile); }
+  setStatus("Extracting…", true);
+  try {
+    const res = await fetch("/api/extract", { method: "POST", body: form });
+    if (!res.ok) throw new Error(await readError(res));
+    const out = await res.json();
+    render(out.data, out);
+    $("meta").textContent = `Read as ${out.source_type} using the ${out.provider} extractor.`;
+    setStatus("");
+  } catch (e) {
+    setStatus(e.message || "Something went wrong.");
+  } finally { $("extract").disabled = false; }
+};
+
+$("revalidate").onclick = async () => {
+  const res = await fetch("/api/validate", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(collect()) });
+  if (!res.ok) return setStatus(await readError(res));
+  const review = await res.json(); render(review.data, review); setStatus("");
+};
+$("add-row").onclick = () => { const d = collect(); d.line_items.push({ description: "", quantity: null, unit_price: null, amount: null }); render(d, null); };
+$("export").onclick = async () => {
+  const res = await fetch("/api/export-csv", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(collect()) });
+  if (!res.ok) return setStatus(await readError(res));
+  const url = URL.createObjectURL(await res.blob());
+  const a = document.createElement("a"); a.href = url; a.download = "invoice.csv"; a.click(); URL.revokeObjectURL(url);
+};
+</script>
+</body>
+</html>

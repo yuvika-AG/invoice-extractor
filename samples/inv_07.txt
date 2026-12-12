@@ -1,0 +1,14 @@
+Lumen Analytics GmbH
+Subscription Invoice - Data Platform
+Invoice Number: LA-55901
+Issued: 15 Jul 2026
+
+| Item | Qty | Rate | Amount |
+|---|---|---|---|
+| Dashboard licence | 3 | EUR 89.00 | EUR 267.00 |
+| API calls pack | 4 | EUR 45.50 | EUR 182.00 |
+| Onboarding session | 1 | EUR 300.00 | EUR 300.00 |
+| Training seat | 2 | EUR 120.00 | EUR 240.00 |
+| | | Subtotal | EUR 989.00 |
+| | | VAT 20% | EUR 197.80 |
+| | | Total Due | EUR 1,186.80 |

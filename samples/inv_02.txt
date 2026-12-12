@@ -1,0 +1,19 @@
+Sharma Stationers Pvt Ltd
+45 MG Road, Bengaluru
+
+INVOICE
+Invoice No: SS/26/0198
+Date: 02 Apr 2026
+Bill To: Globex Corporation
+
+Description                 Qty    Unit Price        Amount
+-----------------------------------------------------------
+A4 paper reams               20    Rs. 285.00  Rs. 5,700.00
+Ball pens (box)              15    Rs. 120.00  Rs. 1,800.00
+Stapler heavy duty            3    Rs. 450.00  Rs. 1,350.00
+-----------------------------------------------------------
+                                     Subtotal  Rs. 8,850.00
+                                    GST (18%)  Rs. 1,593.00
+                                        TOTAL Rs. 10,443.00
+
+Payment due within 30 days. Thank you for your business.

@@ -1,0 +1,18 @@
+Northwind Traders
+14 Harbor Road, Seattle
+
+INVOICE
+Invoice No: INV-2041
+Date: 2026-03-14
+Bill To: Globex Corporation
+
+Description                 Qty    Unit Price        Amount
+-----------------------------------------------------------
+Office chairs                 4       $129.50       $518.00
+Standing desk                 2       $349.00       $698.00
+-----------------------------------------------------------
+                                     Subtotal     $1,216.00
+                                     Tax (8%)        $97.28
+                                        TOTAL     $1,313.28
+
+Payment due within 30 days. Thank you for your business.

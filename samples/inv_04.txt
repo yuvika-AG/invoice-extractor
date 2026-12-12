@@ -1,0 +1,16 @@
+BLUE TOKAI CAFE
+Indiranagar, Bengaluru
+Receipt No: R-88412
+Date: 08/06/2026
+----------------------------------
+ITEM             QTY  PRICE    AMT
+Cappuccino         2 220.00 440.00
+Veg Sandwich       1 260.00 260.00
+Brownie            2 180.00 360.00
+Cold Brew          1 240.00 240.00
+----------------------------------
+SUBTOTAL Rs. 1,300.00
+GST (5%) Rs. 65.00
+TOTAL Rs. 1,365.00
+
+*** THANK YOU, VISIT AGAIN ***

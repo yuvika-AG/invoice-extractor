@@ -1,0 +1,26 @@
+{
+  "file": "inv_09",
+  "layout": "service",
+  "vendor": "Pixel Forge Studio",
+  "invoice_number": "PF-0092",
+  "date": "2026-08-19",
+  "currency": "USD",
+  "subtotal": 1800.0,
+  "tax": null,
+  "total": 1800.0,
+  "line_items": [
+    {
+      "description": "UI design",
+      "quantity": 20,
+      "unit_price": 75.0,
+      "amount": 1500.0
+    },
+    {
+      "description": "Prototype testing",
+      "quantity": 5,
+      "unit_price": 60.0,
+      "amount": 300.0
+    }
+  ],
+  "expect_flag": false
+}

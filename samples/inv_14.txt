@@ -1,0 +1,15 @@
+FRESH BASKET GROCERS
+HSR Layout, Bengaluru
+Receipt No: FB-7712
+Date: 02/11/2026
+----------------------------------
+ITEM             QTY  PRICE    AMT
+Rice 5kg           2 430.00 860.00
+Toor dal 1kg       2 165.00 330.00
+Cooking oil 1L     1 180.00 180.00
+----------------------------------
+SUBTOTAL Rs. 1,320.00
+GST (5%) Rs. 68.50
+TOTAL Rs. 1,388.50
+
+*** THANK YOU, VISIT AGAIN ***

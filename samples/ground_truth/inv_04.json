@@ -1,0 +1,38 @@
+{
+  "file": "inv_04",
+  "layout": "receipt",
+  "vendor": "Blue Tokai Cafe",
+  "invoice_number": "R-88412",
+  "date": "2026-06-08",
+  "currency": "INR",
+  "subtotal": 1300.0,
+  "tax": 65.0,
+  "total": 1365.0,
+  "line_items": [
+    {
+      "description": "Cappuccino",
+      "quantity": 2,
+      "unit_price": 220.0,
+      "amount": 440.0
+    },
+    {
+      "description": "Veg Sandwich",
+      "quantity": 1,
+      "unit_price": 260.0,
+      "amount": 260.0
+    },
+    {
+      "description": "Brownie",
+      "quantity": 2,
+      "unit_price": 180.0,
+      "amount": 360.0
+    },
+    {
+      "description": "Cold Brew",
+      "quantity": 1,
+      "unit_price": 240.0,
+      "amount": 240.0
+    }
+  ],
+  "expect_flag": false
+}

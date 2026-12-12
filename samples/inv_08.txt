@@ -1,0 +1,15 @@
+INVOICE
+Kiran & Co Consulting
+22 Residency Road, Bengaluru
+
+Invoice Date: 05/08/2026
+Invoice No.: KC-1187
+Due Date: 30 days from invoice date
+
+Service                        Hours           Rate          Total
+API design consulting             12   Rs. 1,500.00  Rs. 18,000.00
+Code review                        8   Rs. 1,200.00   Rs. 9,600.00
+Architecture workshop              6   Rs. 5,000.00  Rs. 30,000.00
+                                           Subtotal  Rs. 57,600.00
+                                          GST @ 18%  Rs. 10,368.00
+                                         Amount Due  Rs. 67,968.00

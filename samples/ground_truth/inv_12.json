@@ -1,0 +1,26 @@
+{
+  "file": "inv_12",
+  "layout": "classic",
+  "vendor": "Summit Office Supply",
+  "invoice_number": "SO-4410",
+  "date": "2026-10-07",
+  "currency": "USD",
+  "subtotal": 392.0,
+  "tax": 27.44,
+  "total": 439.44,
+  "line_items": [
+    {
+      "description": "Whiteboards",
+      "quantity": 3,
+      "unit_price": 89.0,
+      "amount": 267.0
+    },
+    {
+      "description": "Markers (pack)",
+      "quantity": 10,
+      "unit_price": 12.5,
+      "amount": 125.0
+    }
+  ],
+  "expect_flag": true
+}

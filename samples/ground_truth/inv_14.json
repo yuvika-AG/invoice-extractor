@@ -1,0 +1,32 @@
+{
+  "file": "inv_14",
+  "layout": "receipt",
+  "vendor": "Fresh Basket Grocers",
+  "invoice_number": "FB-7712",
+  "date": "2026-11-02",
+  "currency": "INR",
+  "subtotal": 1320.0,
+  "tax": 68.5,
+  "total": 1388.5,
+  "line_items": [
+    {
+      "description": "Rice 5kg",
+      "quantity": 2,
+      "unit_price": 430.0,
+      "amount": 860.0
+    },
+    {
+      "description": "Toor dal 1kg",
+      "quantity": 2,
+      "unit_price": 165.0,
+      "amount": 330.0
+    },
+    {
+      "description": "Cooking oil 1L",
+      "quantity": 1,
+      "unit_price": 180.0,
+      "amount": 180.0
+    }
+  ],
+  "expect_flag": true
+}

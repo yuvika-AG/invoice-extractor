@@ -1,0 +1,32 @@
+{
+  "file": "inv_05",
+  "layout": "receipt",
+  "vendor": "Daily Mart",
+  "invoice_number": "55120",
+  "date": "2026-06-09",
+  "currency": "INR",
+  "subtotal": null,
+  "tax": null,
+  "total": 384.0,
+  "line_items": [
+    {
+      "description": "Milk 1L",
+      "quantity": 3,
+      "unit_price": 56.0,
+      "amount": 168.0
+    },
+    {
+      "description": "Brown Bread",
+      "quantity": 2,
+      "unit_price": 48.0,
+      "amount": 96.0
+    },
+    {
+      "description": "Eggs tray",
+      "quantity": 1,
+      "unit_price": 120.0,
+      "amount": 120.0
+    }
+  ],
+  "expect_flag": false
+}

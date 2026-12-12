@@ -1,0 +1,16 @@
+Orbit Logistics Pvt Ltd
+Subscription Invoice - Freight Services
+Invoice Number: OL-9087
+Issued: 2026-09-25
+
+| Item | Qty | Rate | Amount |
+|---|---|---|---|
+| Pallet transport | 6 | Rs. 3,200.00 | Rs. 19,200.00 |
+| Warehouse handling | 6 | Rs. 850.00 | Rs. 5,100.00 |
+| Insurance cover | 1 | Rs. 1,500.00 | Rs. 1,500.00 |
+| Fuel surcharge | 1 | Rs. 2,100.00 | Rs. 2,100.00 |
+| Loading crew | 2 | Rs. 900.00 | Rs. 1,800.00 |
+| Documentation | 1 | Rs. 450.00 | Rs. 450.00 |
+| | | Subtotal | Rs. 30,150.00 |
+| | | GST 12% | Rs. 3,618.00 |
+| | | Total Due | Rs. 33,768.00 |

@@ -1,0 +1,26 @@
+{
+  "file": "inv_03",
+  "layout": "classic",
+  "vendor": "Brightline Print Studio",
+  "invoice_number": "BL-7730",
+  "date": "2026-05-21",
+  "currency": "USD",
+  "subtotal": 665.0,
+  "tax": null,
+  "total": 615.0,
+  "line_items": [
+    {
+      "description": "Brochure printing",
+      "quantity": 500,
+      "unit_price": 0.85,
+      "amount": 425.0
+    },
+    {
+      "description": "Poster design",
+      "quantity": 1,
+      "unit_price": 240.0,
+      "amount": 240.0
+    }
+  ],
+  "expect_flag": false
+}

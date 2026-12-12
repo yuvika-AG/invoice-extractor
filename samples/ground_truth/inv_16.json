@@ -1,0 +1,17 @@
+{
+  "file": "inv_16",
+  "layout": "template_image",
+  "vendor": "Company Name",
+  "invoice_number": "123456",
+  "date": "2019-12-09",
+  "currency": "USD",
+  "subtotal": 950.0,
+  "tax": 21.56,
+  "total": 971.56,
+  "line_items": [
+    {"description": "Service Fee", "quantity": null, "unit_price": null, "amount": 230.0},
+    {"description": "Labor: 5 hours at $75/hr", "quantity": 5, "unit_price": 75.0, "amount": 375.0},
+    {"description": "Parts", "quantity": null, "unit_price": null, "amount": 345.0}
+  ],
+  "expect_flag": false
+}

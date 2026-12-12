@@ -1,0 +1,32 @@
+{
+  "file": "inv_06",
+  "layout": "table",
+  "vendor": "CloudNest Inc",
+  "invoice_number": "CN-2026-0412",
+  "date": "2026-07-01",
+  "currency": "USD",
+  "subtotal": 229.0,
+  "tax": null,
+  "total": 229.0,
+  "line_items": [
+    {
+      "description": "Pro plan seats",
+      "quantity": 5,
+      "unit_price": 20.0,
+      "amount": 100.0
+    },
+    {
+      "description": "Extra storage 100GB",
+      "quantity": 2,
+      "unit_price": 15.0,
+      "amount": 30.0
+    },
+    {
+      "description": "Priority support",
+      "quantity": 1,
+      "unit_price": 99.0,
+      "amount": 99.0
+    }
+  ],
+  "expect_flag": false
+}

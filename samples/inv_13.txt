@@ -1,0 +1,12 @@
+Nimbus Hosting
+Subscription Invoice - Cloud Invoice
+Invoice Number: NH-3098
+Issued: 18 Oct 2026
+
+| Item | Qty | Rate | Amount |
+|---|---|---|---|
+| VPS instance | 3 | $40.00 | $120.00 |
+| Backup add-on | 3 | $8.00 | $30.00 |
+| Domain renewal | 1 | $15.00 | $15.00 |
+| | | Subtotal | $159.00 |
+| | | Total Due | $159.00 |

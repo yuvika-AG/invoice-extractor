@@ -1,0 +1,26 @@
+{
+  "file": "inv_15",
+  "layout": "service",
+  "vendor": "Anand Legal Associates",
+  "invoice_number": "AL-0561",
+  "date": "2026-11-20",
+  "currency": "INR",
+  "subtotal": 27500.0,
+  "tax": 5400.0,
+  "total": 32450.0,
+  "line_items": [
+    {
+      "description": "Contract drafting",
+      "quantity": 5,
+      "unit_price": 4000.0,
+      "amount": 20000.0
+    },
+    {
+      "description": "Client meeting",
+      "quantity": 3,
+      "unit_price": 2500.0,
+      "amount": 7500.0
+    }
+  ],
+  "expect_flag": true
+}
